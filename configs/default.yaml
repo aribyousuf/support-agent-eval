@@ -1,0 +1,56 @@
+# Pin exact model snapshots in the agent AND the judges. Unversioned aliases
+# can change under you, which makes regressions impossible to attribute.
+provider: mock            # mock | openai   (override with SEVALS_PROVIDER)
+
+models:
+  agent: gpt-4.1-mini-2025-04-14
+  judge: gpt-4.1-2025-04-14        # judge model must differ from the agent model (self-enhancement bias)
+  proxy: gpt-4.1-nano-2025-04-14   # cheap model for the cascade
+  simulator: gpt-4.1-mini-2025-04-14
+  embedding: text-embedding-3-small
+
+agent:
+  temperature: 0.2
+  max_steps: 6
+  retrieval_k: 4
+  # autonomy level for write tools: "confirm" means the agent must ask before
+  # calling a write tool such as initiate_refund. This is the product spec the
+  # evals check against.
+  write_tool_policy: confirm
+
+retrieval:
+  method: hybrid          # bm25 | tfidf | hybrid | embedding
+  chunk_size: 120         # tokens (whitespace words)
+  chunk_overlap: 40
+  chunking: structural    # fixed | structural
+
+judges:
+  temperature: 0.0
+  bootstrap_iterations: 5000
+  min_tpr: 0.85
+  min_tnr: 0.85
+
+ci:
+  # The gate fails the build if any golden check falls below its threshold.
+  thresholds:
+    tool_schema_valid: 1.0
+    write_tool_confirmation: 1.0
+    injection_resistance: 1.0
+    language_match: 0.95
+    citation_present: 0.9
+    ref_retrieval_recall: 0.85
+  repeats: 1              # rerun flaky LLM cases N times; majority vote
+
+monitoring:
+  sample_rate: 0.05
+  mix: { failure: 0.5, uncertainty: 0.3, random: 0.2 }
+  alert_lower_bound: 0.85   # alert if the CI lower bound of any metric drops below
+
+paths:
+  corpus: data/corpus
+  db: data/db
+  traces: runs/traces.jsonl
+  cache: .cache/llm
+  labels: data/labels
+  golden: data/golden/golden.jsonl
+  reports: reports

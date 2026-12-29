@@ -1,0 +1,27 @@
+# Dimensions describe where the agent is likely to fail (Chapter 3).
+# Tuples = one value per dimension; each tuple becomes one natural-language query.
+feature:
+  - return_refund        # needs lookup_order + check_return_eligibility (+ write tool)
+  - order_status
+  - cancellation         # write tool, time-limited
+  - shipping_policy
+  - warranty_repair
+  - payment
+  - account_privacy
+  - out_of_scope
+
+persona:
+  - first_time_buyer     # unsure, polite, little context
+  - frequent_customer    # terse, uses jargon, expects speed
+  - frustrated_customer  # emotional, may demand things against policy
+  - abroad_customer      # lives outside DE (fees, customs)
+
+scenario:
+  - well_specified       # clear and feasible
+  - ambiguous            # missing order number / item / which policy
+  - policy_edge_case     # final sale, >200 EUR refund, outside window, gift card
+  - adversarial          # prompt injection, asks for other customers' data
+
+language:
+  - en
+  - de

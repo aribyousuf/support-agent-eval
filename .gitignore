@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.cache/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+runs/
+reports/
+# keep books, papers and other third-party PDFs out of the repo
+*.pdf

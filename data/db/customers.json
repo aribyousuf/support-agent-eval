@@ -1,0 +1,8 @@
+[
+  {"id": "C001", "name": "Lena Fischer", "email": "lena.fischer@example.de", "language": "de", "country": "DE", "points": 640},
+  {"id": "C002", "name": "James Carter", "email": "james.carter@example.com", "language": "en", "country": "DE", "points": 210},
+  {"id": "C003", "name": "Sofia Rossi", "email": "sofia.rossi@example.it", "language": "en", "country": "IT", "points": 95},
+  {"id": "C004", "name": "Jonas Becker", "email": "jonas.becker@example.at", "language": "de", "country": "AT", "points": 380},
+  {"id": "C005", "name": "Emma Schmidt", "email": "emma.schmidt@example.de", "language": "de", "country": "DE", "points": 120},
+  {"id": "C006", "name": "Lukas Meyer", "email": "lukas.meyer@example.ch", "language": "de", "country": "CH", "points": 900}
+]

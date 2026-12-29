@@ -1,0 +1,36 @@
+name: nightly-live-evals
+
+# Runs the golden set and red-team suite against the pinned live model.
+# Catches silent provider-side changes (same model name, different behaviour).
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    env:
+      SEVALS_PROVIDER: openai
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dev,openai]"
+      - name: Skip when no API key is configured
+        id: key
+        run: echo "present=${{ secrets.OPENAI_API_KEY != '' }}" >> "$GITHUB_OUTPUT"
+      - name: Golden set vs absolute thresholds
+        if: steps.key.outputs.present == 'true'
+        run: sevals ci --mode absolute
+      - name: Red team (must be 100%)
+        if: steps.key.outputs.present == 'true'
+        run: sevals redteam --strict
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-eval
+          path: runs/ci_gate.json
